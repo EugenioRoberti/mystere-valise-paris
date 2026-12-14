@@ -144,3 +144,19 @@ header{height:68px}
 .passport-note{display:block;margin-top:8px;color:#60718a;font-size:.82rem;font-weight:600}
 @media(max-width:850px){.intro{padding:88px 14px 20px}.dialog{grid-template-columns:38% 62%;width:min(820px,96%)}.dialog img{display:block;height:480px}.dialog>div{padding:30px}}
 @media(max-width:560px){.intro{padding:72px 10px 18px}.dialog{grid-template-columns:1fr}.dialog img{display:block;height:220px;object-position:center bottom}.dialog>div{padding:22px 24px 26px}.dialog h2{font-size:2.15rem}.dialog label{margin:18px 0}}
+
+/* Progressione guidata e voce di Élise. */
+.mission-card.locked{filter:grayscale(.72) brightness(.62);cursor:not-allowed;border-color:#ffffff18}
+.mission-card.locked:after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem;background:#06162f55;z-index:3}
+.mission-card:disabled>*{opacity:.68}
+.dialog.speaking{box-shadow:0 30px 90px #4fc4ff77,0 0 0 4px #ffc64a66}
+.dialog.speaking img{animation:eliseTalking .7s ease-in-out infinite alternate;filter:saturate(1.12) drop-shadow(0 0 18px #65cfff88)}
+#voice[aria-pressed="true"]{border-color:#ffc64a88;background:#ffc64a20}
+#voiceAvatar{position:fixed;left:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:10px;padding:7px 15px 7px 7px;border:2px solid #ffc64a;background:#06162fee;border-radius:999px;box-shadow:0 12px 35px #0008;opacity:0;transform:translateY(25px) scale(.8);pointer-events:none;transition:.3s}
+#voiceAvatar.talking{opacity:1;transform:none}
+#voiceAvatar img{width:58px;height:58px;object-fit:cover;object-position:center top;border-radius:50%;background:#c8e8ff}
+#voiceAvatar span{font-weight:800;color:#fff}
+#voiceAvatar.talking img{animation:eliseTalking .55s ease-in-out infinite alternate;box-shadow:0 0 0 4px #ffc64a55}
+@keyframes eliseTalking{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.012)}}
+@media(max-width:560px){#voiceAvatar{left:8px;bottom:8px;padding-right:10px}#voiceAvatar img{width:45px;height:45px}#voiceAvatar span{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){.dialog.speaking img,#voiceAvatar.talking img{animation:none}}
