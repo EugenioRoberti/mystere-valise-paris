@@ -100,3 +100,47 @@ header{height:var(--head)}
 @media(max-width:560px){.suitcase-closed{width:125vw;height:48vh;bottom:26vh}.suitcase-open{width:132vw;height:57vh;bottom:20vh}.passport-real{width:min(58vw,280px);height:39vh;top:34%}.reveal-ui{left:6px;right:6px;bottom:6px;grid-template-columns:1fr auto;padding:8px;gap:7px;border-radius:15px}.reveal-message .tag{font-size:.5rem}.reveal-message h2{font-size:1.15rem}.reveal-message p{font-size:.67rem;line-height:1.15}.reveal-ui .qr{display:none}.reveal-ui .actions button{padding:7px 9px;font-size:.67rem}.golden-burst{top:40%}}
 @media(max-height:700px){.suitcase-closed{height:58vh;bottom:16vh}.suitcase-open{height:68vh;bottom:10vh}.passport-real{height:42vh;top:35%}.reveal-ui{min-height:76px;padding:7px 10px}.reveal-ui canvas{height:64px}.reveal-message p{font-size:.72rem}.reveal-ui .qr img{width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){.cinematic-reveal.play .suitcase-closed{display:none}.cinematic-reveal.play .suitcase-open,.cinematic-reveal.play .passport-real,.cinematic-reveal.play .reveal-ui{animation-duration:.01ms;animation-delay:0s}.cinematic-reveal.play .golden-burst,.cinematic-reveal.play .light-rays,.cinematic-reveal.play .particles{display:none}}
+
+/* Ripristino dell'impaginazione originale per tutte le schermate di gioco. */
+:root{--head:68px}
+html,body{height:auto;min-height:100%;overflow:auto}
+body.final-screen{height:100%;overflow:hidden}
+header{height:68px}
+.screen:not(.victory){height:auto;min-height:100vh;padding-top:68px;overflow:visible}
+.hero-copy{max-height:none}
+.hero h1{font-size:clamp(3.9rem,8vw,7.8rem);margin:18px 0}
+.intro{padding-inline:0}
+.dialog{height:auto}
+.dialog img{height:520px}
+.dialog>div{padding:42px}
+.hub{padding-bottom:45px}
+.hub-title{margin:35px 0 22px}
+.hub-title h2{margin-bottom:5px;font-size:clamp(2.4rem,5vw,4.5rem)}
+.hub-title p{margin:1em 0}
+.mission-grid{height:auto;gap:16px}
+.mission-card{height:auto;min-height:300px;padding:22px;border-radius:24px}
+.mission-card b{font-size:2rem}
+.final-lock{margin-top:24px}
+.mission-wrap{max-height:none}
+.quiz-card{padding:clamp(25px,5vw,48px)}
+.answers{gap:12px;margin:25px 0}
+.digit-card{height:auto}
+.digit-card img{height:520px}
+.safe{padding:45px}
+
+/* Seconda fase: il passaporto chiuso si apre nello stesso punto. */
+.passport-open-real{position:absolute;z-index:8;left:50%;top:38%;width:min(72vw,900px);height:min(53vh,520px);object-fit:contain;opacity:0;transform:translate(-50%,-40%) scale(.58) rotateX(58deg);filter:drop-shadow(0 26px 26px #000c);will-change:transform,opacity}
+.cinematic-reveal.play .passport-real{animation:passportHero 1.65s 2.15s cubic-bezier(.12,.9,.16,1.15) forwards,floatPassport 2.4s 3.8s ease-in-out 1 alternate,passportClose .72s 6.35s ease-in forwards}
+.cinematic-reveal.play .passport-open-real{animation:passportOpen 1.05s 6.85s cubic-bezier(.12,.9,.18,1.08) forwards,floatOpenPassport 3s 7.9s ease-in-out infinite alternate}
+@keyframes passportClose{from{opacity:1;transform:translate(-50%,-43%) scale(1) rotateY(0)}to{opacity:0;transform:translate(-50%,-43%) scale(.68) rotateY(82deg)}}
+@keyframes passportOpen{0%{opacity:0;transform:translate(-50%,-40%) scale(.58) rotateX(58deg)}35%{opacity:1}100%{opacity:1;transform:translate(-50%,-42%) scale(1) rotateX(0)}}
+@keyframes floatOpenPassport{from{transform:translate(-50%,-42%) rotate(-.5deg)}to{transform:translate(-50%,-46%) rotate(.5deg)}}
+
+@media(max-width:850px){.mission-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;height:auto}.dialog{grid-template-columns:1fr}.dialog img{display:none}.answers{grid-template-columns:1fr}.digit-card{grid-template-columns:1fr}.digit-card img{display:none}.passport-open-real{width:min(91vw,760px);height:44vh;top:36%}}
+@media(max-width:520px){:root{--head:60px}header{height:60px}.screen:not(.victory){padding-top:60px}.hero-copy{padding:22px}.hero h1{font-size:3.8rem}.hero p{line-height:1.6}.dialog{height:auto;max-height:none}.dialog>div{padding:26px}.hub{padding-inline:20px}.hub-title{margin:35px 0 22px}.hub-title h2{font-size:clamp(2.4rem,5vw,4.5rem)}.hub-title p{font-size:1rem}.mission-grid{grid-template-columns:1fr;gap:16px;height:auto}.mission-card{min-height:190px;padding:22px;border-radius:24px}.mission-card span{font-size:inherit}.mission-card b{font-size:2rem}.final-lock{padding:15px 28px;margin-top:24px}.quiz-card{padding:23px 16px}.quiz-card h2{font-size:clamp(1.8rem,4vw,3rem)}.quiz-card>p{margin:1em 0}.answers{grid-template-columns:1fr;gap:12px;margin:25px 0}.answers button{padding:16px;font-size:1.05rem}.digit-card{height:auto;max-height:none}.digit-card strong{width:140px;height:140px;font-size:6rem}.safe{width:min(700px,92%)}#codeBoxes{gap:12px;margin:28px 0}#codeBoxes input{width:57px;height:72px;font-size:2.2rem}.actions{flex-direction:column}.passport-open-real{width:96vw;height:37vh;top:32%}}
+@media(prefers-reduced-motion:reduce){.cinematic-reveal.play .passport-real{display:none}.cinematic-reveal.play .passport-open-real{animation-duration:.01ms;animation-delay:0s}}
+
+/* Le due schermate introduttive restano sempre complete, compreso l'avatar. */
+.passport-note{display:block;margin-top:8px;color:#60718a;font-size:.82rem;font-weight:600}
+@media(max-width:850px){.intro{padding:88px 14px 20px}.dialog{grid-template-columns:38% 62%;width:min(820px,96%)}.dialog img{display:block;height:480px}.dialog>div{padding:30px}}
+@media(max-width:560px){.intro{padding:72px 10px 18px}.dialog{grid-template-columns:1fr}.dialog img{display:block;height:220px;object-position:center bottom}.dialog>div{padding:22px 24px 26px}.dialog h2{font-size:2.15rem}.dialog label{margin:18px 0}}
