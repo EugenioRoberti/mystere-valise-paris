@@ -3,3 +3,60 @@
 @media(max-width:850px){.mission-grid{grid-template-columns:1fr 1fr}.dialog{grid-template-columns:1fr}.dialog img{display:none}.answers{grid-template-columns:1fr}.digit-card{grid-template-columns:1fr}.digit-card img{display:none}}
 @media(max-width:520px){header{height:60px}header span{display:none}.screen{padding-top:60px}.hero{background-position:34% center}.hero-copy{background:#06162fbb;padding:22px;border-radius:22px;margin:auto}.hero h1{font-size:3.8rem}.mission-grid{grid-template-columns:1fr}.mission-card{min-height:190px}.dialog>div{padding:26px}.quiz-card{padding:23px 16px}#codeBoxes input{width:57px;height:72px;font-size:2.2rem}.actions{flex-direction:column}}
 .qr{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto;background:#fff;color:var(--navy);padding:10px 18px;border-radius:16px;width:max-content;max-width:100%;text-align:left}.qr img{width:82px;height:82px}
+
+/* Layout a schermata singola: ogni scena resta dentro il viewport. */
+:root{--head:60px}
+html,body{width:100%;height:100%;overflow:hidden}
+img,video,canvas{max-width:100%}
+header{height:var(--head)}
+.screen{width:100%;height:100vh;height:100dvh;min-height:0;padding-top:var(--head);overflow:hidden}
+.hero-copy{max-height:calc(100dvh - var(--head) - 24px)}
+.hero h1{font-size:clamp(3.1rem,7vw,6.8rem);margin:clamp(8px,2vh,18px) 0}
+.intro{padding-inline:3vw}
+.dialog{height:min(520px,calc(100dvh - var(--head) - 30px))}
+.dialog img{height:100%}
+.dialog>div{padding:clamp(22px,4vw,42px)}
+.hub{padding-bottom:12px}
+.hub-title{margin:clamp(10px,2.4vh,24px) 0 clamp(8px,1.8vh,18px)}
+.hub-title h2{margin:4px 0;font-size:clamp(2rem,4.5vw,4rem)}
+.hub-title p{margin:5px 0}
+.mission-grid{gap:clamp(8px,1.4vw,16px);height:min(42vh,330px)}
+.mission-card{min-height:0;height:100%}
+.final-lock{margin-top:clamp(8px,1.8vh,18px)}
+.mission-wrap{max-height:calc(100dvh - var(--head) - 18px)}
+.quiz-card{padding:clamp(18px,3vw,34px)}
+.answers{gap:10px;margin:clamp(10px,2vh,20px) 0}
+.digit-card{height:min(520px,calc(100dvh - var(--head) - 30px))}
+.digit-card img{height:100%}
+.safe{padding:clamp(24px,4vh,45px)}
+
+/* Apertura cinematografica della valigia e rivelazione del passaporto. */
+.victory{padding:var(--head) 12px 0;align-items:center;justify-content:center}
+.victory-card{width:min(980px,96%);height:calc(100dvh - var(--head) - 12px);display:grid;grid-template-rows:minmax(150px,26vh) auto minmax(110px,29vh) auto;align-content:center;gap:clamp(4px,1vh,10px)}
+.victory-card h2{font-size:clamp(1.7rem,4vh,3rem);margin:2px 0}
+.victory-copy p{margin:3px 0;font-size:clamp(.84rem,1.7vh,1rem)}
+.victory-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:0}
+.victory canvas{display:block;width:100%;height:100%;min-height:0;object-fit:contain;border:5px solid #fff;border-radius:10px;box-shadow:0 12px 35px #0007}
+.victory .qr{gap:10px;margin:0;padding:7px 12px;border-radius:14px;font-size:.82rem}
+.victory .qr img{width:76px;height:76px}
+.actions{margin:0}
+.case-reveal{position:relative;width:min(430px,82vw);height:100%;min-height:150px;margin:auto;perspective:900px;filter:drop-shadow(0 18px 22px #0008)}
+.case-lid,.case-base{position:absolute;left:8%;width:84%;background:linear-gradient(135deg,#a86635,#694023);border:7px solid #dfa447}
+.case-lid{height:46%;top:33%;border-radius:24px 24px 7px 7px;transform-origin:center bottom;z-index:3;display:grid;place-items:center;animation:lidOpen 1.15s .4s cubic-bezier(.2,.8,.2,1) both}
+.case-lid:before{content:"";position:absolute;top:-18px;width:32%;height:22px;border:6px solid #dfa447;border-bottom:0;border-radius:14px 14px 0 0}
+.case-lid span{font:800 clamp(1.2rem,4vh,2rem) "Playfair Display";color:var(--gold);letter-spacing:.18em}
+.case-base{height:36%;bottom:2%;border-radius:7px 7px 22px 22px;z-index:4;display:flex;align-items:flex-end;justify-content:space-around;padding:0 18% 7px;font-size:clamp(1rem,3vh,1.7rem)}
+.passport{position:absolute;z-index:2;left:32%;bottom:14%;width:36%;height:56%;border-radius:8px;background:linear-gradient(145deg,#193c77,#071b3d);border:3px solid #d7b75b;box-shadow:0 8px 24px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e8d28a;transform:translateY(60%) scale(.6);opacity:0;animation:passportRise 1s 1.25s cubic-bezier(.15,.9,.2,1.2) forwards}
+.passport b{font:800 clamp(.8rem,2.2vh,1.2rem) "Playfair Display";letter-spacing:.12em}
+.passport small{font-size:clamp(.45rem,1.3vh,.7rem);letter-spacing:.12em}
+.passport strong{font-size:clamp(1.3rem,4vh,2.2rem);margin-top:5px}
+.spark{position:absolute;z-index:8;color:var(--gold);font-style:normal;opacity:0;animation:sparkle 1.4s 1.15s ease-out infinite}
+.s1{left:8%;top:12%;font-size:2rem}.s2{right:7%;top:21%;font-size:2.5rem;animation-delay:1.35s}.s3{left:18%;top:44%;font-size:1.4rem;animation-delay:1.55s}
+@keyframes lidOpen{to{transform:translateY(-28%) rotateX(-112deg);filter:brightness(1.15)}}
+@keyframes passportRise{to{transform:translateY(-38%) scale(1);opacity:1}}
+@keyframes sparkle{0%{transform:scale(.2) rotate(0);opacity:0}40%{opacity:1}100%{transform:scale(1.5) rotate(120deg);opacity:0}}
+
+@media(max-width:850px){.mission-grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:min(56vh,480px)}.mission-card{padding:14px}.mission-card b{font-size:clamp(1rem,3vw,1.5rem)}.dialog{grid-template-columns:36% 64%}.digit-card{grid-template-columns:34% 66%}.victory-card{grid-template-rows:minmax(140px,24vh) auto minmax(105px,26vh) auto}.victory .qr span{display:none}}
+@media(max-width:520px){:root{--head:54px}header{height:var(--head)}.screen{padding-top:var(--head)}.hero-copy{padding:16px}.hero h1{font-size:clamp(2.9rem,15vw,4rem)}.hero p{line-height:1.35}.dialog{grid-template-columns:1fr;height:auto;max-height:calc(100dvh - var(--head) - 18px)}.dialog img{display:none}.dialog>div{padding:22px}.hub{padding-inline:9px}.hub-title{margin:8px 0}.hub-title h2{font-size:1.8rem}.hub-title p{font-size:.78rem}.mission-grid{grid-template-columns:1fr 1fr;gap:7px;height:54vh}.mission-card{min-height:0;padding:9px;border-radius:15px}.mission-card span{font-size:.66rem}.mission-card b{font-size:1rem}.mission-card.done:after{width:28px;height:28px;right:7px;top:7px}.final-lock{padding:10px 17px}.quiz-card{padding:16px 13px}.quiz-card h2{font-size:clamp(1.35rem,6vw,1.8rem)}.quiz-card>p{margin:5px 0}.answers{grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.answers button{padding:10px;font-size:.9rem}.digit-card{grid-template-columns:1fr;height:auto;max-height:calc(100dvh - var(--head) - 18px)}.digit-card img{display:none}.digit-card strong{width:105px;height:105px;font-size:4.5rem}.safe{width:96%}#codeBoxes{gap:7px;margin:18px 0}#codeBoxes input{width:54px;height:67px;font-size:2.1rem}.victory{padding-top:var(--head)}.victory-card{width:100%;grid-template-rows:minmax(130px,23vh) auto minmax(95px,23vh) auto}.victory-bottom{grid-template-columns:1fr 84px;gap:7px}.victory .qr{padding:5px}.victory .qr img{width:70px;height:70px}.actions{flex-direction:row}.actions button{padding:10px 13px;font-size:.78rem}.case-reveal{width:min(330px,90vw)}}
+@media(max-height:650px){.tag{font-size:.62rem}.hero p{margin:7px 0;line-height:1.35}.hero small{margin-top:8px}.big{padding:12px 21px}.dialog h2,.hub h2,.safe h2{font-size:clamp(1.8rem,6vh,3rem)}.dialog label{margin:10px 0}.dialog input{padding:10px}.mission-grid{height:46vh}.mission-card{padding:12px}.mission-card b{font-size:1.25rem}.quiz-card{padding:15px 22px}.answers button{padding:9px}.digit-card strong{width:95px;height:95px;font-size:4rem}.digit-card small{margin-bottom:10px}.safe p{margin:7px}.victory-card{grid-template-rows:minmax(120px,24vh) auto minmax(90px,25vh) auto}}
+@media(prefers-reduced-motion:reduce){.case-lid,.passport,.spark{animation-duration:.01ms;animation-delay:0s}}
