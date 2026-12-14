@@ -174,3 +174,28 @@ body.passport-mode .reveal-ui .qr{display:none}
 body.passport-mode .reveal-ui .actions{display:flex;flex-direction:row;justify-content:center}
 body.passport-mode .reveal-ui .actions button{font-size:.95rem;padding:12px 18px}
 @media(max-width:560px){body.passport-mode .reveal-ui{top:52%;padding:12px 8px;width:97vw}body.passport-mode .reveal-ui canvas{display:block;height:min(57vh,510px)}body.passport-mode .reveal-message p{font-size:.78rem}body.passport-mode .reveal-ui .actions{flex-direction:column}}
+
+/* Finale v9: il canvas personalizzato è l'unico passaporto aperto e nasce dalla valigia. */
+#certificate{position:absolute;z-index:8;left:50%;top:38%;display:block;width:min(72vw,900px);height:min(53vh,520px);object-fit:contain;opacity:0;transform:translate(-50%,-40%) scale(.58) rotateX(58deg);border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 26px 26px #000c);will-change:transform,opacity}
+.reveal-ui{grid-template-columns:minmax(300px,1fr) auto auto}
+.cinematic-reveal.play #certificate{animation:passportOpen 1.05s 6.85s cubic-bezier(.12,.9,.18,1.08) forwards,floatOpenPassport 3s 7.9s ease-in-out infinite alternate}
+.cinematic-reveal.play .reveal-ui{animation:uiReveal .75s 8s ease-out forwards}
+.celebration{position:absolute;z-index:25;left:50%;top:9%;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translate(-50%,-25px) scale(.7);text-align:center;text-shadow:0 6px 24px #000,0 0 24px #ffbe27;pointer-events:none}
+.celebration b{font:800 clamp(2.4rem,7vw,6.8rem)/.8 "Playfair Display";letter-spacing:.08em;color:#ffe784}
+.celebration span{margin-top:12px;padding:7px 18px;border:1px solid #ffe78480;border-radius:999px;background:#06162fcc;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.celebration:before,.celebration:after{content:"✦";position:absolute;top:15px;color:#fff4a8;font-size:clamp(2rem,5vw,5rem);filter:drop-shadow(0 0 14px #ffbd2e)}
+.celebration:before{left:-22%;animation:starPulse .65s ease-in-out infinite alternate}.celebration:after{right:-22%;animation:starPulse .65s .22s ease-in-out infinite alternate}
+.cinematic-reveal.play .celebration{animation:celebrationIn .8s 7.25s cubic-bezier(.15,.9,.2,1.25) forwards,celebrationOut .55s 11.6s ease-in forwards}
+@keyframes celebrationIn{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes celebrationOut{to{opacity:0;transform:translate(-50%,-22px) scale(.92)}}
+@keyframes starPulse{to{transform:scale(1.35) rotate(18deg);opacity:.55}}
+
+body.passport-mode #certificate{position:absolute;z-index:20;left:50%;top:46%;display:block;width:min(1100px,96vw);height:min(73vh,720px);opacity:1;transform:translate(-50%,-50%);border:0;filter:drop-shadow(0 24px 35px #000a)}
+body.passport-mode .celebration{display:none}
+body.passport-mode .reveal-ui{top:auto;bottom:10px;width:min(900px,94vw);grid-template-columns:1fr auto;transform:translateX(-50%);padding:10px 15px}
+body.passport-mode .reveal-message{text-align:left}
+body.passport-mode .reveal-message h2{font-size:clamp(1.25rem,2.4vw,2rem)}
+
+@media(max-width:850px){#certificate{width:min(91vw,760px);height:44vh;top:36%}.reveal-ui{grid-template-columns:1fr auto auto}body.passport-mode #certificate{width:98vw;height:68vh;top:43%}}
+@media(max-width:560px){#certificate{width:96vw;height:37vh;top:32%}.celebration{top:12%}.celebration span{font-size:.62rem}.reveal-ui{grid-template-columns:1fr auto}body.passport-mode #certificate{top:40%;height:62vh}body.passport-mode .reveal-ui{top:auto;bottom:5px;grid-template-columns:1fr;padding:8px}body.passport-mode .reveal-message{text-align:center}body.passport-mode .reveal-ui .actions{flex-direction:row}}
+@media(prefers-reduced-motion:reduce){.cinematic-reveal.play #certificate,.cinematic-reveal.play .celebration{animation-duration:.01ms;animation-delay:0s}}
