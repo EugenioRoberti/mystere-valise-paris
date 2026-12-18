@@ -5,8 +5,8 @@ Escape room web per alunni di circa 10 anni che si avvicinano per la prima volta
 ## Struttura
 
 - quattro missioni: Parigi, colori, animali e oggetti scolastici;
-- dodici domande con feedback e spiegazione;
-- una cifra-premio per ogni missione e codice finale;
+- sedici domande con feedback e spiegazione;
+- quattro domande per missione, una cifra-premio e lucchetto a quattro rotelle;
 - musica originale generata nel browser, schermo intero e salvataggio dei progressi;
 - passaporto finale scaricabile e QR code per il telefono;
 - interfaccia responsive, installabile e utilizzabile anche da LIM.
